@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hazel Tan Xian Zhu — Early Childhood Education Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF4EA;
+    --blush:#F8DCE4;
+    --plum:#4A2E3A;
+    --coral:#E8785C;
+    --lilac:#B9A6DE;
+    --sage:#9CB68C;
+    --ink:#3A2C33;
+    --white:#FFFDF9;
+    --shadow: 4px 4px 0 rgba(74,46,58,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Nunito', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fredoka', sans-serif;
+    color:var(--plum);
+  }
+  .script{
+    font-family:'Caveat', cursive;
+  }
+  a{color:inherit;}
+
+  /* Growth-line background motif */
+  .growth-line{
+    position:fixed;
+    left:0; top:0; width:100%; height:100%;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.35;
+  }
+
+  header{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:80px 24px 60px;
+    overflow:hidden;
+  }
+  .blob{
+    position:absolute;
+    border-radius:50%;
+    z-index:0;
+  }
+  .blob1{width:520px;height:520px;background:var(--blush);top:-160px;right:-160px;}
+  .blob2{width:380px;height:380px;background:var(--lilac);opacity:0.5;bottom:-140px;left:-120px;}
+
+  .hero-inner{
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    gap:56px;
+    max-width:1000px;
+    width:100%;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .hero-photo{
+    width:230px;
+    height:230px;
+    border-radius:50%;
+    overflow:hidden;
+    border:6px solid var(--white);
+    box-shadow:var(--shadow);
+    flex-shrink:0;
+  }
+  .hero-photo img{width:100%;height:100%;object-fit:cover;}
+  .hero-text{max-width:520px;}
+  .eyebrow{
+    font-family:'Caveat',cursive;
+    font-size:1.6rem;
+    color:var(--coral);
+    display:block;
+    margin-bottom:-6px;
+  }
+  .hero-text h1{
+    font-size:2.9rem;
+    line-height:1.1;
+    margin-bottom:14px;
+  }
+  .hero-text p{
+    font-size:1.05rem;
+    color:var(--ink);
+    opacity:0.9;
+  }
+  .hero-tags{
+    margin-top:20px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .tag{
+    background:var(--white);
+    border:2px solid var(--plum);
+    color:var(--plum);
+    font-weight:700;
+    font-size:0.82rem;
+    padding:6px 14px;
+    border-radius:999px;
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:28px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:0.85rem;
+    color:var(--plum);
+    opacity:0.6;
+    z-index:1;
+  }
+
+  section{
+    position:relative;
+    z-index:1;
+    max-width:960px;
+    margin:0 auto;
+    padding:70px 24px;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:36px;
+  }
+  .section-num{
+    font-family:'Caveat', cursive;
+    font-size:2.2rem;
+    color:var(--coral);
+  }
+  .section-head h2{
+    font-size:2rem;
+  }
+
+  /* About */
+  .about-card{
+    background:var(--white);
+    border-radius:28px;
+    padding:36px;
+    box-shadow:var(--shadow);
+  }
+  .about-card p{font-size:1.05rem;}
+
+  /* RIASEC */
+  .riasec-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:14px;
+  }
+  .riasec-item{
+    background:var(--white);
+    border-radius:18px;
+    padding:20px;
+    text-align:center;
+    border-bottom:6px solid var(--sage);
+    transition:transform .2s ease;
+  }
+  .riasec-item.primary{border-bottom-color:var(--coral); background:var(--blush);}
+  .riasec-item.secondary{border-bottom-color:var(--lilac);}
+  .riasec-item:hover{transform:translateY(-4px);}
+  .riasec-letter{
+    font-family:'Fredoka',sans-serif;
+    font-size:2.4rem;
+    font-weight:700;
+    color:var(--plum);
+    display:block;
+  }
+  .riasec-item h4{margin:6px 0 4px; font-size:1rem;}
+  .riasec-item p{font-size:0.85rem; opacity:0.85;}
+
+  /* Skills */
+  .skills-cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+  .skill-box{
+    background:var(--white);
+    border-radius:22px;
+    padding:26px 28px;
+    box-shadow:var(--shadow);
+  }
+  .skill-box h3{
+    font-size:1.15rem;
+    margin-bottom:14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .skill-box ul{list-style:none;}
+  .skill-box li{
+    padding:8px 0;
+    border-bottom:1px dashed rgba(74,46,58,0.15);
+    font-weight:600;
+    font-size:0.95rem;
+  }
+  .skill-box li:last-child{border-bottom:none;}
+
+  /* Timeline for academics/CCA */
+  .timeline{
+    position:relative;
+    padding-left:28px;
+    border-left:3px solid var(--lilac);
+  }
+  .tl-item{
+    position:relative;
+    margin-bottom:30px;
+  }
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:-35.5px;
+    top:4px;
+    width:14px;height:14px;
+    background:var(--coral);
+    border-radius:50%;
+    border:3px solid var(--white);
+    box-shadow:0 0 0 2px var(--coral);
+  }
+  .tl-year{
+    font-family:'Fredoka',sans-serif;
+    font-weight:600;
+    color:var(--coral);
+    font-size:0.9rem;
+  }
+  .tl-item h4{font-size:1.05rem; margin:2px 0 4px;}
+  .tl-item p{font-size:0.92rem; opacity:0.85;}
+
+  /* Achievement chips */
+  .chip-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;}
+  .chip{
+    background:var(--white);
+    border:2px solid var(--sage);
+    color:var(--plum);
+    padding:8px 16px;
+    border-radius:14px;
+    font-weight:700;
+    font-size:0.85rem;
+  }
+
+  /* Testimonial */
+  .testimonial{
+    background:var(--plum);
+    color:var(--cream);
+    border-radius:28px;
+    padding:40px;
+    position:relative;
+  }
+  .testimonial .quote-mark{
+    font-family:'Caveat',cursive;
+    font-size:4rem;
+    color:var(--coral);
+    line-height:0.5;
+    display:block;
+    margin-bottom:10px;
+  }
+  .testimonial p{font-size:1.05rem; opacity:0.95;}
+  .testimonial cite{
+    display:block;
+    margin-top:18px;
+    font-style:normal;
+    font-family:'Fredoka',sans-serif;
+    color:var(--blush);
+    font-size:0.9rem;
+  }
+
+  /* Work / not applicable note */
+  .note-card{
+    background:var(--white);
+    border-radius:22px;
+    padding:26px 30px;
+    box-shadow:var(--shadow);
+    border-left:6px solid var(--sage);
+  }
+
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:14px;
+    margin-top:24px;
+  }
+  .gallery figure{
+    margin:0;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    background:var(--white);
+  }
+  .gallery img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+    display:block;
+  }
+  .gallery figcaption{
+    font-size:0.78rem;
+    font-weight:700;
+    padding:8px 10px;
+    color:var(--plum);
+  }
+  .cert-gallery{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:12px;
+    margin-top:24px;
+  }
+  .cert-gallery figure{
+    margin:0;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    background:var(--white);
+    border:1px solid rgba(74,46,58,0.08);
+  }
+  .cert-gallery img{
+    width:100%;
+    height:140px;
+    object-fit:contain;
+    background:var(--white);
+    display:block;
+    padding:6px;
+  }
+  .cert-gallery figcaption{
+    font-size:0.72rem;
+    font-weight:700;
+    padding:6px 8px 10px;
+    text-align:center;
+    color:var(--plum);
+  }
+  @media (max-width:720px){
+    .gallery{grid-template-columns:repeat(2,1fr);}
+    .cert-gallery{grid-template-columns:repeat(2,1fr);}
+  }
+
+  footer{
+    text-align:center;
+    padding:50px 24px 60px;
+    color:var(--plum);
+    opacity:0.8;
+    font-size:0.9rem;
+  }
+  footer a{
+    color:var(--coral);
+    font-weight:700;
+    text-decoration:none;
+  }
+
+  @media (max-width:720px){
+    .riasec-grid{grid-template-columns:1fr 1fr;}
+    .skills-cols{grid-template-columns:1fr;}
+    .hero-inner{flex-direction:column; text-align:center;}
+    .hero-tags{justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="hero-inner">
+    <div class="hero-photo">
+      <img src="assets/hazel.png" alt="Hazel Tan Xian Zhu">
+    </div>
+    <div class="hero-text">
+      <span class="eyebrow">hello, I'm</span>
+      <h1>Hazel Tan Xian Zhu</h1>
+      <p>Aspiring early childhood educator, based in Singapore. I love nurturing curiosity in young children and building learning spaces where they feel safe to explore.</p>
+      <div class="hero-tags">
+        <span class="tag">Early Childhood Education</span>
+        <span class="tag">Red Cross Youth</span>
+        <span class="tag">Community Volunteer</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">↓ scroll to learn more about me</div>
+</header>
+
+<section id="about">
+  <div class="section-head"><span class="section-num">01</span><h2>About Me</h2></div>
+  <div class="about-card">
+    <p>I am passionate about nurturing young children and creating a positive learning environment. I enjoy spending time teaching and working with children, especially through the unique experiences I've had volunteering with Youth Corps Singapore and various community projects. Teaching primary school children mathematics through the Kidscount programme, and guiding others through coding games, sparked my interest in early childhood education and deepened my desire to understand how children grow, learn and communicate. Outside of volunteering, I currently serve as a Warrant Officer with Red Cross Youth, where I've led juniors through training and parades while learning patience, adaptability and clear communication. I am friendly, dependable, and driven — traits my teachers describe as consistent throughout my time in secondary school. I hope to build a career centred on helping children thrive in their earliest, most formative years.</p>
+  </div>
+</section>
+
+<section id="riasec">
+  <div class="section-head"><span class="section-num">02</span><h2>Career Interest — RIASEC</h2></div>
+  <p style="margin-bottom:20px; opacity:0.75; font-size:0.92rem;">Based on my official Career Interests and Skills Confidence assessments.</p>
+  <div class="riasec-grid">
+    <div class="riasec-item primary">
+      <span class="riasec-letter">S</span>
+      <h4>Social</h4>
+      <p>Teaching, mentoring and caring for children and peers</p>
+    </div>
+    <div class="riasec-item secondary">
+      <span class="riasec-letter">R</span>
+      <h4>Realistic</h4>
+      <p>Hands-on, practical activities and structured tasks</p>
+    </div>
+    <div class="riasec-item secondary">
+      <span class="riasec-letter">A</span>
+      <h4>Artistic</h4>
+      <p>Art & crafts, script writing, creative activity planning</p>
+    </div>
+  </div>
+
+  <h3 style="margin:38px 0 16px; font-size:1.15rem;">Work Values</h3>
+  <div class="skill-box" style="display:flex; flex-direction:column; gap:16px;">
+    <div>
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:6px;"><span>Achievement</span><span>34</span></div>
+      <div style="background:#EAEAEA; border-radius:8px; height:10px; overflow:hidden;"><div style="width:82%; background:var(--coral); height:100%;"></div></div>
+    </div>
+    <div>
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:6px;"><span>Lifestyle</span><span>31</span></div>
+      <div style="background:#EAEAEA; border-radius:8px; height:10px; overflow:hidden;"><div style="width:74%; background:var(--coral); height:100%;"></div></div>
+    </div>
+    <div>
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:6px;"><span>Income</span><span>27</span></div>
+      <div style="background:#EAEAEA; border-radius:8px; height:10px; overflow:hidden;"><div style="width:64%; background:var(--coral); height:100%;"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head"><span class="section-num">03</span><h2>Skills & Hobbies</h2></div>
+  <div class="skills-cols">
+    <div class="skill-box">
+      <h3>🧩 Core & Technical Skills</h3>
+      <ul>
+        <li>Teaching & tutoring (Primary 1–3 Mathematics)</li>
+        <li>Basic coding facilitation for children</li>
+        <li>Public speaking & event hosting</li>
+        <li>Team leadership & delegation</li>
+        <li>Chinese Radio Drama script writing</li>
+        <li>Time management under pressure</li>
+      </ul>
+    </div>
+    <div class="skill-box">
+      <h3>🎨 Hobbies & Interests</h3>
+      <ul>
+        <li>Volunteering in the community</li>
+        <li>Outdoor activities</li>
+        <li>Art and crafts</li>
+        <li>Social work and community interaction</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="academics">
+  <div class="section-head"><span class="section-num">04</span><h2>Academic Achievements</h2></div>
+  <div class="timeline">
+    <div class="tl-item">
+      <span class="tl-year">2020</span>
+      <h4>Education Merit Award & Edusave Academic Achievement Award</h4>
+      <p>Recognised for good academic performance and conduct in Secondary 1.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-year">2021</span>
+      <h4>Edusave Award for Academic Achievement</h4>
+      <p>Awarded again in Secondary 2 for sustained academic performance and good conduct.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-year">2022</span>
+      <h4>Commonwealth Essay Competition — Certificate of Participation</h4>
+      <p>Represented the school in the Queen's Commonwealth Essay Competition.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-year">2022</span>
+      <h4>"Script It Right" Chinese Radio Drama Script Writing Competition</h4>
+      <p>Represented the school, showcasing creative writing and storytelling skills.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-year">2023</span>
+      <h4>Edusave Award for Achievement, Good Leadership and Service (EAGLES)</h4>
+      <p>Awarded in Secondary 4 for demonstrating leadership, service to the community, and excellence in non-academic activities.</p>
+    </div>
+  </div>
+
+  <div class="cert-gallery">
+    <figure><img src="assets/gallery/cert-merit2020.jpg" alt="Education Merit Award 2020 certificate"><figcaption>Education Merit Award, 2020</figcaption></figure>
+    <figure><img src="assets/gallery/cert-edusave2020.jpg" alt="Edusave Academic Achievement 2020 certificate"><figcaption>Edusave Academic Achievement, 2020</figcaption></figure>
+    <figure><img src="assets/gallery/cert-edusave2021.jpg" alt="Edusave Academic Achievement 2021 certificate"><figcaption>Edusave Academic Achievement, 2021</figcaption></figure>
+    <figure><img src="assets/gallery/cert-commonwealth.jpg" alt="Commonwealth Essay Competition certificate"><figcaption>Commonwealth Essay Competition, 2022</figcaption></figure>
+  </div>
+</section>
+
+<section id="cca">
+  <div class="section-head"><span class="section-num">05</span><h2>Co-Curricular Activities & Community Work</h2></div>
+  <div class="timeline">
+    <div class="tl-item">
+      <span class="tl-year">Red Cross Youth</span>
+      <h4>Warrant Officer, Woodgrove Red Cross Youth Unit & Footdrill OIC</h4>
+      <p>Led juniors through training and parades, built team spirit, and managed responsibilities alongside academic workload.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-year">2022</span>
+      <h4>National Day Parade — Star Award</h4>
+      <p>Represented the Red Cross Youth contingent at NDP 2022, receiving the Star Award given to outstanding cadets from each unit.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-year">2022</span>
+      <h4>Ambassador of Blood Championship — Bronze Award</h4>
+      <p>Recognised for promoting a blood donation campaign representing the Woodgrove Secondary Red Cross Youth unit.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-year">2023</span>
+      <h4>Promotion to Warrant Officer — World Red Cross Day</h4>
+      <p>Promoted for demonstrated leadership and service within the unit.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-year">2024</span>
+      <h4>Class CCE Ambassador</h4>
+      <p>Appointed Character and Citizenship Education Ambassador, hosting activities and guiding peers.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-year">Ongoing</span>
+      <h4>Youth Corps Singapore — Kidscount Programme (Boon Lay)</h4>
+      <p>Taught mathematics to Primary 1–3 children from low-income families in a semester-long programme, learning patience and how to connect with each child's personality.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-year">2024</span>
+      <h4>Youth Corps Singapore — Coding Games for Kids, Evergreen Primary School</h4>
+      <p>Guided young children through basic coding via fun, interactive games, growing as a patient and encouraging mentor.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-year">2022–2024</span>
+      <h4>Values in Action (VIA) Projects</h4>
+      <p>Visited Care Corner Singapore to brighten the lives of elderly residents through songs and craft sessions; raised environmental awareness in the Northwest constituency; co-organised a VIA activity at Ren Ci Woodlands.</p>
+    </div>
+  </div>
+  <div class="chip-row">
+    <span class="chip">Gold Award, Red Cross Youth Excellent Unit (2021–2023)</span>
+    <span class="chip">World Red Cross Day 2019</span>
+    <span class="chip">Red Cross Youth Leadership Conference 2023</span>
+    <span class="chip">FLARE Competition 2022 — Bronze</span>
+  </div>
+
+  <div class="gallery">
+    <figure><img src="assets/gallery/ndp-parade.jpg" alt="Performing with Red Cross Youth at National Day Parade 2022"><figcaption>NDP 2022 performance</figcaption></figure>
+    <figure><img src="assets/gallery/worldredcrossday.jpg" alt="Promotion ceremony at World Red Cross Day"><figcaption>World Red Cross Day promotion</figcaption></figure>
+    <figure><img src="assets/gallery/footdrill.jpg" alt="Leading footdrill training"><figcaption>Footdrill training</figcaption></figure>
+    <figure><img src="assets/gallery/cce-ambassador.jpg" alt="CCE Ambassador appointment ceremony"><figcaption>CCE Ambassador appointment</figcaption></figure>
+    <figure><img src="assets/gallery/volunteering-gardens.jpg" alt="Kidscount group outing at Gardens by the Bay"><figcaption>Kidscount outing, Gardens by the Bay</figcaption></figure>
+    <figure><img src="assets/gallery/volunteering-midterm.jpg" alt="Kidscount mid-term checkpoint"><figcaption>Kidscount mid-term checkpoint</figcaption></figure>
+    <figure><img src="assets/gallery/coding-games.jpg" alt="Coding Games for Kids at Evergreen Primary School"><figcaption>Coding Games for Kids</figcaption></figure>
+    <figure><img src="assets/gallery/cert-bloodambassador.jpg" alt="Ambassador of Blood Championship certificate"><figcaption>Ambassador of Blood Championship</figcaption></figure>
+    <figure><img src="assets/gallery/cert-staraward.jpg" alt="Star Award certificate"><figcaption>Star Award, NDP 2022</figcaption></figure>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-head"><span class="section-num">06</span><h2>Work Experience</h2></div>
+  <div class="note-card">
+    <p>No formal paid work experience yet — my hands-on experience comes from consistent volunteer teaching through Youth Corps Singapore's Kidscount programme and the Coding Games for Kids initiative, where I've worked directly with young children in real classroom-style settings.</p>
+  </div>
+</section>
+
+<section id="testimonial">
+  <div class="section-head"><span class="section-num">07</span><h2>Testimonial</h2></div>
+  <div class="testimonial">
+    <span class="quote-mark">"</span>
+    <p>Hazel is a friendly and amiable student who easily connects with her peers. Her positive demeanour fosters strong relationships and effective teamwork. Hazel's honesty, thoughtfulness, and supportiveness make her a reliable and trustworthy individual. Throughout her journey in Woodgrove Secondary School, Hazel consistently demonstrated exceptional leadership and mentoring qualities. Her deep compassion and empathy are evident in her enthusiastic participation in Values in Action projects. Hazel's strong drive for self-improvement positions her to take on greater responsibilities and excel in her chosen career. Her commitment to continuous growth ensures a promising future lying ahead for her.</p>
+    <cite>— Woodgrove Secondary School, Ministry of Education</cite>
+  </div>
+</section>
+
+<footer>
+  Hazel Tan Xian Zhu &nbsp;·&nbsp; <a href="mailto:hazeltxz88@gmail.com">hazeltxz88@gmail.com</a> &nbsp;·&nbsp; +65 8788 6753
+</footer>
+
+</body>
+</html>
